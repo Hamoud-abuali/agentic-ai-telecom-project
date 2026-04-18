@@ -1,0 +1,29 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Runtime / generated data
+nano-data/
+zero-data/
+shared-files/
+
+# Large or local files
+Docker Desktop Installer.exe
+
+# Optional docs/media
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.pdf

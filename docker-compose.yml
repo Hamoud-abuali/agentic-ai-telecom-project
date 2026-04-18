@@ -1,0 +1,45 @@
+services:
+  zeroclaw:
+    image: ghcr.io/zeroclaw-labs/zeroclaw:latest
+    container_name: zeroclaw
+    tty: true
+    stdin_open: true
+    volumes:
+      - /mnt/d/project/zero-data:/data
+      - /mnt/d/project/shared-files:/shared-files
+    command: ["--config-dir", "/data", "status"]
+    networks:
+      - ai-net
+
+  nanobot:
+    build:
+      context: ./nanobot
+      dockerfile: Dockerfile
+    container_name: nanobot
+    user: "0:0"
+    tty: true
+    stdin_open: true
+    volumes:
+      - /mnt/d/project/nano-data:/home/nanobot/.nanobot
+      - /mnt/d/project/shared-files:/shared-files
+    command: ["serve", "--host", "0.0.0.0", "-w", "/home/nanobot/.nanobot/api-workspace"]
+    ports:
+      - "127.0.0.1:8900:8900"
+    networks:
+      - ai-net
+
+  bridge:
+    build:
+      context: ./bridge
+      dockerfile: Dockerfile
+    container_name: bridge
+    volumes:
+      - /mnt/d/project/shared-files:/shared-files
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - ai-net
+
+networks:
+  ai-net:
+    driver: bridge
